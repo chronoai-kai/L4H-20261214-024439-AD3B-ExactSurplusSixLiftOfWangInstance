@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "f36c225a4ebfa479db03c839af5b20393866673b173a877ff26da0cf3c9c988b",
-      "source": {
-        "revision": "d416c3bb3c4a7d8bf9b032098cf6e6d0fc91a115",
-        "path": "README.md",
-        "sha256": "b4ab19e9227ffb1ca20e2ea4b73196d2ee81c997bb540e89a8061f8b863b9750",
-        "authors": [
-          "Haoyu Wu",
-          "Zhe Hou",
-          "Jin Song Dong"
-        ],
-        "locator": "Section 5.1, closing sentence, PDF page 7. Table 2, page 12. Appendix C.6, page 15.",
-        "prior_credit": "Yuanhongde Wang provided the nine-good base. Wu, Hou and Dong replayed its exact optimum and raised the lifting question."
-      },
       "reading": {
         "en": {
           "statement": "Let $W$ be Wang’s positive integer additive weight matrix in the row and column order recorded in Appendix C.6 of Wu, Hou and Dong.\n\n$$\nW=\\begin{pmatrix}\n4703&39948&16687&48865&89337&171359&177245&187496&264359\\\\\n58827&9195&99687&40617&49755&144753&199135&194389&203642\\\\\n63340&9132&99455&58774&67906&122166&190130&171985&217114\n\\end{pmatrix}.\n$$\n\nAn allocation $A=(A_i)$ is a complete labelled partition of the goods, with empty bundles allowed. For weight matrix $w$ write $v_i(T)=\\sum_{g\\in T}w_{ig}$. For a pool $S$, the two-way maximin share is\n$$\n\\mu_i^2(S)=\\max_{T\\subseteq S}\\min\\bigl\\{v_i(T),v_i(S\\setminus T)\\bigr\\}.\n$$\nThe PMMS score of $A$ is the minimum over ordered pairs $i\\ne j$ of $\\min\\{1, v_i(A_i)/\\mu_i^2(A_i\\cup A_j)\\}$, where a zero benchmark contributes $1$. Write $\\rho(w)$ for the maximum of this score over complete allocations.\n\nThe base satisfies $\\rho(W)=87151/88293$. For every integer $n>3$, does there exist a positive integer additive weight matrix $w$ on $n$ agents and $m=n+6$ goods that restricts to $W$ on the first three agents and first nine goods and has $\\rho(w)=87151/88293$?",
@@ -37,7 +23,45 @@
           "title": "Wang 的成对极大极小份额实例在固定六件余量下的精确提升",
           "value": "固定原始权重，并明确要求在相同余量的每个更大规模上达到同一精确 PMMS 最优值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "最小新增规模有四位参与者和十件物品，已知基例有三位参与者和九件物品。空捆和空切割侧都允许，零基准给中性分并在上界见证中显式排除。",
+        "correspondence": {
+          "conclusion": "存在一个分配使各有序对与全部切割均满足下界，同时每个分配都有正切割见证分数至多该端点，合起来给出精确相等。",
+          "correspondence": "参与者数和物品数分别在三与九的基础上增加同一个正整数。布尔切割对应并捆的子集，正基准允许精确交叉相乘。中英文陈述和假设中的公式各有二十七项，其含义均与冻结目标对应。",
+          "definitions": "完整带标签分配允许空捆。估值按行加总，二分 MMS 是所有二分切割较小侧价值的最大值，PMMS 取最差有序异人对后在所有分配上取最大。",
+          "hypotheses": "新增人数可为任意正整数，矩阵以正自然数为权重，原行列通过 Fin.castAdd 按原标签嵌入。扩展的排序、秩和参数留由构造选择。",
+          "reviewer": "site-review-hgWfqH0X_rvLOcgSficv6U3zaKThXLhYO2SGo6APCvc",
+          "scope": "主量词覆盖大于三人的固定六件盈余提升。§6 第二问末分句问更大盈余时能否用一个固定正整数实例达到至多转移端点，第四问另要求严格异序与满行秩。",
+          "source_statement": "arXiv:2612.14349v1 的 §5.1 末句在固定盈余的 Theorem 6 语境中点名 lifting Wang’s base，Table 2 与 Appendix C.6 固定矩阵和精确端点。"
+        },
+        "dependencies": "命题使用 Mathlib 的有限类型、向量、有限集求和和自然数算术。一般规模的独立纸笔归约由四人实例的精确整数枚举闭合。给定 Lean 材料登记了目标，收录的七十九分之七十八家族证明适用另一基例。",
+        "domains": "参与者、物品、分配及裁切空间均有限。权重为正整数，交叉相乘将有理 PMMS 阈值转成自然数比较。",
+        "evidence": {
+          "audit_sha256": "5ffe0912146385e9901e4cd2d07b10621d5e994b2d0227f711e6d748ebd783cd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fc40fe66689bad57ba5b8898fd887b0bafe086bcb5a3cf33b1e4a9ec2de08e99"
+        },
+        "nonvacuity": "每个正整数新增规模都有完整分配与有序异人对。枚举核对了基例的唯一最优分配和四人扩展的两个最优分配。",
+        "preparer": "site-publication-d416c3bb3c4a7d8bf9b032098cf6e6d0fc91a115",
+        "reviewer": "site-review-hgWfqH0X_rvLOcgSficv6U3zaKThXLhYO2SGo6APCvc",
+        "source_sha256": "b4ab19e9227ffb1ca20e2ea4b73196d2ee81c997bb540e89a8061f8b863b9750",
+        "target_digest": "f36c225a4ebfa479db03c839af5b20393866673b173a877ff26da0cf3c9c988b"
+      },
+      "source": {
+        "authors": [
+          "Haoyu Wu",
+          "Zhe Hou",
+          "Jin Song Dong"
+        ],
+        "locator": "Section 5.1, closing sentence, PDF page 7. Table 2, page 12. Appendix C.6, page 15.",
+        "path": "README.md",
+        "prior_credit": "Yuanhongde Wang provided the nine-good base. Wu, Hou and Dong replayed its exact optimum and raised the lifting question.",
+        "revision": "d416c3bb3c4a7d8bf9b032098cf6e6d0fc91a115",
+        "sha256": "b4ab19e9227ffb1ca20e2ea4b73196d2ee81c997bb540e89a8061f8b863b9750"
+      },
+      "state": "ready",
+      "target_digest": "f36c225a4ebfa479db03c839af5b20393866673b173a877ff26da0cf3c9c988b"
     }
   }
 }
