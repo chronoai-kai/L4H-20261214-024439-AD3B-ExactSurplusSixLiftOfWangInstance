@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-024439-AD3B-ExactSurplusSixLiftOfWangInstance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f36c225a4ebfa479db03c839af5b20393866673b173a877ff26da0cf3c9c988b",
+      "source": {
+        "revision": "d416c3bb3c4a7d8bf9b032098cf6e6d0fc91a115",
+        "path": "README.md",
+        "sha256": "b4ab19e9227ffb1ca20e2ea4b73196d2ee81c997bb540e89a8061f8b863b9750",
+        "authors": [
+          "Haoyu Wu",
+          "Zhe Hou",
+          "Jin Song Dong"
+        ],
+        "locator": "Section 5.1, closing sentence, PDF page 7. Table 2, page 12. Appendix C.6, page 15.",
+        "prior_credit": "Yuanhongde Wang provided the nine-good base. Wu, Hou and Dong replayed its exact optimum and raised the lifting question."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $W$ be Wang’s positive integer additive weight matrix in the row and column order recorded in Appendix C.6 of Wu, Hou and Dong.\n\n$$\nW=\\begin{pmatrix}\n4703&39948&16687&48865&89337&171359&177245&187496&264359\\\\\n58827&9195&99687&40617&49755&144753&199135&194389&203642\\\\\n63340&9132&99455&58774&67906&122166&190130&171985&217114\n\\end{pmatrix}.\n$$\n\nAn allocation $A=(A_i)$ is a complete labelled partition of the goods, with empty bundles allowed. For weight matrix $w$ write $v_i(T)=\\sum_{g\\in T}w_{ig}$. For a pool $S$, the two-way maximin share is\n$$\n\\mu_i^2(S)=\\max_{T\\subseteq S}\\min\\bigl\\{v_i(T),v_i(S\\setminus T)\\bigr\\}.\n$$\nThe PMMS score of $A$ is the minimum over ordered pairs $i\\ne j$ of $\\min\\{1, v_i(A_i)/\\mu_i^2(A_i\\cup A_j)\\}$, where a zero benchmark contributes $1$. Write $\\rho(w)$ for the maximum of this score over complete allocations.\n\nThe base satisfies $\\rho(W)=87151/88293$. For every integer $n>3$, does there exist a positive integer additive weight matrix $w$ on $n$ agents and $m=n+6$ goods that restricts to $W$ on the first three agents and first nine goods and has $\\rho(w)=87151/88293$?",
+          "title": "Exact Surplus-Six Lift of Wang’s PMMS Instance",
+          "value": "Fixes the original weights and the precise attained PMMS score at each larger size of the same surplus."
+        },
+        "zh": {
+          "statement": "设 $W$ 为 Wang 的正整数加性权重矩阵，行列顺序按 Wu、Hou 和 Dong 论文附录 C.6 所录。\n\n$$\nW=\\begin{pmatrix}\n4703&39948&16687&48865&89337&171359&177245&187496&264359\\\\\n58827&9195&99687&40617&49755&144753&199135&194389&203642\\\\\n63340&9132&99455&58774&67906&122166&190130&171985&217114\n\\end{pmatrix}.\n$$\n\n一个分配 $A=(A_i)$ 是对全部物品的带标签划分，允许空捆。对权重矩阵 $w$，记 $v_i(T)=\\sum_{g\\in T}w_{ig}$。物品池 $S$ 的二分极大极小份额为\n$$\n\\mu_i^2(S)=\\max_{T\\subseteq S}\\min\\bigl\\{v_i(T),v_i(S\\setminus T)\\bigr\\}.\n$$\n分配 $A$ 的 PMMS 得分是在所有有序对 $i\\ne j$ 上取 $\\min\\{1,v_i(A_i)/\\mu_i^2(A_i\\cup A_j)\\}$ 的最小值。分母为零时，该对的得分记为 $1$。记 $\\rho(w)$ 为所有完整分配的最高得分。\n\n基例满足 $\\rho(W)=87151/88293$。对每个整数 $n>3$，是否存在一个有 $n$ 位参与者及 $m=n+6$ 件物品的正整数加性权重矩阵 $w$，使其在前三位参与者和前九件物品上的限制为 $W$，且 $\\rho(w)=87151/88293$？",
+          "title": "Wang 的成对极大极小份额实例在固定六件余量下的精确提升",
+          "value": "固定原始权重，并明确要求在相同余量的每个更大规模上达到同一精确 PMMS 最优值。"
+        }
+      }
+    }
+  }
 }
